@@ -1,0 +1,13 @@
+{% extends "admin/layout.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+<ul>
+  <li>Total participants: <b>{{ total }}</b></li>
+  <li>Completed (awaiting review): <b>{{ completed }}</b></li>
+  <li>Paid: <b>{{ paid }}</b></li>
+</ul>
+<h3>Project Settings</h3>
+<p>Project link: <code>{{ ps.project_link }}</code></p>
+<p>Enrollment: <b>{{ 'Open' if ps.enrollment_open else 'Closed' }}</b></p>
+<a href="/admin/settings">Edit settings</a> · <a href="/admin/participants">Participants</a> · <a href="/admin/export/participants.csv">Export CSV</a>
+{% endblock %}

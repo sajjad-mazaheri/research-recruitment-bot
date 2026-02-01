@@ -1,0 +1,48 @@
+{% extends "admin/layout.html" %}
+{% block content %}
+<h2>Participants</h2>
+<table>
+  <tr>
+  <th>ID</th><th>TG</th><th>User</th><th>Lang</th><th>Native</th><th>Birth</th><th>Age</th>
+  <th>Pay method</th><th>Handle</th><th>Code</th><th>Status</th><th>Proof</th><th>Actions</th>
+  </tr>
+  {% for p in rows %}
+  <tr>
+    <td>{{ p.id }}</td>
+    <td>{{ p.telegram_id }}</td>
+    <td>{{ p.telegram_username }}</td>
+    <td>{{ p.ui_lang }}</td>
+    <td>{{ p.native_persian }}</td>
+    <td>{{ p.birth_year }}</td>
+    <td>{{ p.age_at_screening }}</td>
+    <td>{{ p.payment_method }}</td>
+    <td>{{ p.payment_handle }}</td>
+    <td><b>{{ p.code4 }}</b></td>
+    <td><span class="tag">{{ p.status.value if p.status else '' }}</span></td>
+    <td>
+      {% set file_link = '' %}
+      {% if p.submissions and p.submissions[-1].file_path %}
+        {% set file_name = p.submissions[-1].file_path.split('/')[-1] %}
+        {% set file_link = '/storage/uploads/' ~ file_name %}
+      {% endif %}
+      {% if file_link %}
+        <a href="{{ file_link }}" target="_blank" class="button">Download</a>
+      {% else %}
+        —
+      {% endif %}
+    </td>
+    <td>
+      <form method="post" action="/admin/participants/{{ p.id }}/status" style="display:inline;">
+        <select name="status" onchange="this.form.submit()">
+          {% for status_val in ['NEW', 'ELIGIBLE', 'LINK_ISSUED', 'COMPLETED_AWAITING_REVIEW', 'APPROVED_FOR_PAYMENT', 'PAID', 'REJECTED', 'SCREENED_OUT_LANGUAGE', 'SCREENED_OUT_AGE'] %}
+            <option value="{{ status_val }}" {% if p.status and p.status.value == status_val %}selected{% endif %}>
+              {{ status_val }}
+            </option>
+          {% endfor %}
+        </select>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

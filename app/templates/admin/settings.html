@@ -1,0 +1,16 @@
+{% extends "admin/layout.html" %}
+{% block content %}
+<h2>Settings</h2>
+<form method="post" action="/admin/settings">
+  <label>Project link<br><input name="project_link" value="{{ ps.project_link }}" style="width:100%"></label><br><br>
+  <label>Enrollment open<br>
+    <select name="enrollment_open">
+      <option value="true" {% if ps.enrollment_open %}selected{% endif %}>true</option>
+      <option value="false" {% if not ps.enrollment_open %}selected{% endif %}>false</option>
+    </select>
+  </label><br><br>
+  <label>Min age<br><input type="number" name="min_age" value="{{ ps.min_age }}"></label><br><br>
+  <label>Max age<br><input type="number" name="max_age" value="{{ ps.max_age }}"></label><br><br>
+  <button type="submit">Save</button>
+</form>
+{% endblock %}
